@@ -1,0 +1,59 @@
+{
+    "name": "second-brain",
+    "version": "1.0.0",
+    "description": "Second Brain Desktop App (Electron + MERN)",
+    "main": "electron/main.js",
+    "author": "Abdullah Zubair Sandhoo",
+    "license": "MIT",
+  
+    "scripts": {
+      "client:install": "cd client && npm install",
+      "server:install": "cd server && npm install",
+  
+      "client:dev": "cd client && npm run dev",
+      "server:dev": "cd server && node index.js",
+  
+      "electron:dev": "cross-env ELECTRON_DEV=1 ELECTRON_START_URL=http://localhost:5173 electron ./electron/main.js",
+  
+      "client:build": "cd client && npm run build",
+      "electron:build": "electron-builder --win --x64"
+    },
+  
+    "devDependencies": {
+      "cross-env": "^7.0.3",
+      "electron": "^28.2.0",
+      "electron-builder": "^24.6.0"
+    },
+  
+    "build": {
+      "appId": "com.secondbrain.desktop",
+      "productName": "Second Brain",
+      "files": [
+        "client/dist/**",
+        "server/**",
+        "electron/**",
+        "package.json"
+      ],
+      "extraResources": [
+        {
+          "from": "server/",
+          "to": "server/",
+          "filter": ["**/*"]
+        }
+      ],
+      "win": {
+        "target": ["nsis"],
+        "icon": "assets/icon.ico"
+      },
+      "directories": {
+        "buildResources": "assets"
+      },
+      "nsis": {
+        "oneClick": false,
+        "perMachine": false,
+        "allowElevation": true,
+        "allowToChangeInstallationDirectory": true
+      }
+    }
+  }
+  

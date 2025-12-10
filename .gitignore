@@ -1,0 +1,29 @@
+# Node modules
+client/node_modules/
+server/node_modules/
+electron/node_modules/
+
+# Build
+client/dist/
+electron/dist/
+
+# Logs
+*.log
+
+# Environment
+server/.env
+client/.env
+*.env
+
+# Electron outputs
+*.exe
+*.blockmap
+*.zip
+*.asar
+dist/
+out/
+build/
+
+# OS
+.DS_Store
+Thumbs.db

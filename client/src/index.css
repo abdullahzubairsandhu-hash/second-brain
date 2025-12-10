@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.card {
+  @apply bg-gradient-to-br from-[#0f172a] via-[#0b1220] to-[#061122] text-gray-100 rounded-2xl p-4 shadow-lg;
+}
